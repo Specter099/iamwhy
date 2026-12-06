@@ -23,4 +23,3 @@ jobs:
       coverage: true
       coverage-threshold: 80
       pip-audit: true
-      pip-audit-args: "--ignore-vuln CVE-2026-3219"
