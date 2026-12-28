@@ -192,8 +192,6 @@ def _build_summary(
         parts.append(f"an explicit deny in {policy_str}")
     if missing_context:
         parts.append("missing context keys")
-    if not parts:
-        parts.append("multiple policy factors")
     return "Access is denied by multiple factors: " + ", and ".join(parts) + "."
 
 
@@ -288,13 +286,12 @@ def _fetch_inline_policy_source(
     *policy_id* for inline policies in MatchedStatements is the policy name,
     not an ARN.  We infer the entity from *principal*.
     """
-    document: dict = {}
     if policy_type == "User" or (
         principal.principal_type in (PrincipalType.USER, PrincipalType.ASSUMED_ROLE)
     ):
         resp = iam_client.get_user_policy(UserName=principal.name, PolicyName=policy_id)
         document = resp["PolicyDocument"]
-    elif policy_type == "Role" or principal.principal_type == PrincipalType.ROLE:
+    else:
         resp = iam_client.get_role_policy(RoleName=principal.name, PolicyName=policy_id)
         document = resp["PolicyDocument"]
 
